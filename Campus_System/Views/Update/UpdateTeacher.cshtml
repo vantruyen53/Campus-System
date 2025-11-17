@@ -1,0 +1,253 @@
+﻿@model Campus_System.ViewModels.UpdateUser.GetTeacherForUpdate
+
+<div class="container mt-1">
+    <!-- Page header -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2">
+        <div>
+            <h1 class="h4 fw-bold mb-1 text-primary">Update User Information</h1>
+            <p class="text-muted small mb-0">Get and Update User Information</p>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs my-2">
+        <li class="nav-item">
+            <a asp-action="UpdateStudent" class="nav-link active">
+                <span class="material-symbols-outlined">person_edit</span> Update 
+            </a>
+        </li>
+        <li class="nav-item">
+            <a asp-action="UpdateTeacher" class="nav-link">
+                <span class="material-symbols-outlined">school</span> Update Teacher
+            </a>
+        </li>
+    </ul>
+
+    <div>
+        <!-- Messages -->
+        @if (TempData["Message"] != null)
+        {
+            var messageType = TempData["MessageType"]?.ToString() ?? "success";
+            var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+            <div class="alert @alertClass alert-dismissible fade show" role="alert">
+                @TempData["Message"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <!-- Search Form -->
+        <div class="d-flex justify-content-center mt-4 mb-3">
+            <form method="get" asp-action="UpdateTeacher" class="d-flex col-md-5 gap-4">
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <span class="material-symbols-outlined">search</span>
+                    </span>
+                    <input type="text"
+                           name="teacherCode"
+                           class="form-control"
+                           placeholder="Teacher Code"
+                           autocomplete="off">
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-person-check me-1"></i> Search
+                    </button>
+                    <a asp-action="UpdateTeacher" class="btn btn-info d-flex align-items-center gap-2">
+                        <span class="material-symbols-outlined">cancel</span> Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Update Form -->
+        <div class="card-body shadow border-0 rounded p-3">
+            <form method="post" asp-action="ActionUpdateTeacher">
+                <div class="row g-3">
+                    <!-- Teacher ID -->
+                    <div class="col-md-3">
+                        <label class="form-label">Teacher ID <i>(Disabled)</i></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">fingerprint</span>
+                            </span>
+                            <input asp-for="TeacherId" class="form-control" value="@(Model?.TeacherId ?? 0)" disabled />
+                        </div>
+                    </div>
+
+                    <!--  Name -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherName" class="form-label">Teacher Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">text_format</span>
+                            </span>
+                            <input asp-for="TeacherName" class="form-control" value="@(Model?.TeacherName ?? "")" />
+                        </div>
+                        <span asp-validation-for="TeacherName" class="text-danger"></span>
+                    </div>
+
+                    <!--  Code -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherCode" class="form-label">Teacher Code</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">deployed_code_account</span>
+                            </span>
+                            <input asp-for="TeacherCode" class="form-control" value="@(Model?.TeacherCode ?? "")" />
+                        </div>
+                    </div>
+
+                    <!-- Role -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherRole" class="form-label">Teacher Role</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">remove_moderator</span>
+                            </span>
+                            <input asp-for="TeacherRole" class="form-control" value="@(Model?.TeacherRole ?? "")" />
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherEmail" class="form-label">Teacher Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">mail</span>
+                            </span>
+                            <input asp-for="TeacherEmail" class="form-control" type="email" value="@(Model?.TeacherEmail ?? "")" />
+                        </div>
+                        <span asp-validation-for="TeacherEmail" class="text-danger"></span>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="col-md-3">
+                        <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">event</span>
+                            </span>
+                            <input asp-for="DateOfBirth" class="form-control" type="date" value="@(Model?.DateOfBirth?.ToString("yyyy-MM-dd") ?? "")" />
+                        </div>
+                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherPhone" class="form-label">Phone</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">settings_phone</span>
+                            </span>
+                            <input asp-for="TeacherPhone" class="form-control" type="tel" value="@(Model?.TeacherPhone ?? "")" />
+                        </div>
+                        <span asp-validation-for="TeacherPhone" class="text-danger"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherAddress" class="form-label">Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">home_pin</span>
+                            </span>
+                            <input asp-for="TeacherAddress" class="form-control" value="@(Model?.TeacherAddress ?? "")" />
+                        </div>
+                    </div>
+
+                    <!-- Last Login (Disabled) -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherLastLogin" class="form-label">Last Login <i>(Disabled)</i></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">event</span>
+                            </span>
+                            <input asp-for="TeacherLastLogin" type="date" class="form-control" value="@(Model?.TeacherLastLogin?.ToString(" yyyy-MM-dd") ?? "")" disabled />
+                        </div>
+                    </div>
+
+                    <!-- Created On (Disabled) -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherCreatedOn" class="form-label">Created On <i>(Disabled)</i></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">event</span>
+                            </span>
+                            <input asp-for="TeacherCreatedOn" type="date" class="form-control" value="@(Model?.TeacherCreatedOn?.ToString("yyyy-MM-dd") ?? "")" disabled />
+                        </div>
+                    </div>
+
+                    <!-- Modified On (Disabled) -->
+                    <div class="col-md-3">
+                        <label asp-for="TeacherModifiedOn" class="form-label">Modified On <i>(Disabled)</i></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">event</span>
+                            </span>
+                            <input asp-for="TeacherModifiedOn" type="date" class="form-control" value="@(Model?.TeacherModifiedOn?.ToString("yyyy-MM-dd") ?? "")" disabled />
+                        </div>
+                    </div>
+
+                    <!-- Date Issue (Disabled) -->
+                    <div class="col-md-3">
+                        <label asp-for="DateIssue" class="form-label">Date Issue <i>(Disabled)</i></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <span class="material-symbols-outlined">event</span>
+                            </span>
+                            <input asp-for="DateIssue" type="date" class="form-control" alue="@Model.DateIssue" disabled />
+                        </div>
+                    </div>
+
+                    <!-- Major -->
+                    <div class="col-md-3">
+                        <label asp-for="MajorId" class="form-label">Major</label>
+                        <select asp-for="MajorId"
+                                asp-items="@(new SelectList(Model.Majors, "Id", "MajorName", Model.MajorId))" name="MajorId"
+                                class="form-select">
+                            <option value="">-- Select Major --</option>
+                        </select>
+                        <span asp-validation-for="MajorId" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email Confirmed -->
+                    <div class="col-md-3">
+                        <div class="form-check form-switch mt-4">
+                            <input asp-for="TeacherIsConfirmed" class="form-check-input" type="checkbox"
+                                   checked="@(Model?.TeacherIsConfirmed ?? false)" />
+                            <label asp-for="TeacherIsConfirmed" class="form-check-label">
+                                Email confirmed?
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Is Active -->
+                    <div class="col-md-3">
+                        <div class="form-check form-switch mt-4">
+                            <input asp-for="TeacherIsActive" class="form-check-input" type="checkbox"
+                                   checked="@(Model?.TeacherIsActive ?? false)" />
+                            <label asp-for="TeacherIsActive" class="form-check-label">
+                                Is Active?
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle me-2"></i> Update Teacher
+                        </button>
+                        <a asp-action="UpdateTeacher" class="btn btn-secondary btn-lg ms-2">
+                            <i class="bi bi-x-circle me-2"></i> Cancel
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

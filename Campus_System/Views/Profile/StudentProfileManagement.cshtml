@@ -1,0 +1,134 @@
+﻿@model List<Campus_System.ViewModels.Profile.StudentDetailsViewModel>;
+
+@{
+	ViewData["Title"] = "Student Management - Campus SystemCampus System";
+}
+<div class="container mt-1">
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-2 border-bottom">
+		<div>
+			<h1 class="h3 mb-1 fw-bold text-primary">Users Administration</h1>
+			<p class="text-muted mb-0">Search, filter, and manage application users.</p>
+		</div>
+		<div>
+			<a asp-action="AddNewStudent" class="btn btn-primary d-flex align-items-center">
+				<span class="material-symbols-outlined">add</span> Add New Student
+			</a>
+		</div>
+	</div>
+	<ul class="nav nav-tabs my-2">
+		<li class="nav-item">
+			<a asp-action="StudentProfileManagement" class="nav-link active">
+				<span class="material-symbols-outlined">person_edit</span> Student Account
+			</a>
+		</li>
+		<li class="nav-item">
+			<a asp-action="TeacherProfileManagement" class="nav-link">
+				<span class="material-symbols-outlined">school</span> Teacher Account
+			</a>
+		</li>
+	</ul>
+	@if (TempData["Success"] is string sMsg)
+	{
+		<div class="alert alert-success alert-dismissible fade show" role="alert">
+			<i class="bi bi-check-circle me-2"></i>@sMsg
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	}
+	@if (TempData["Error"] is string eMsg)
+	{
+		<div class="alert alert-danger alert-dismissible fade show" role="alert">
+			<i class="bi bi-exclamation-triangle me-2"></i>@eMsg
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	}
+	<!-- Filter Bar -->
+	<form method="get" class="d-flex gap-3 my-3">
+		<div class="col-md-4">
+			<label class="form-label">Search</label>
+			<div class="input-group">
+				<span class="material-symbols-outlined input-group-text" id="basic-addon1">search</span>
+				<input type="text" class="form-control" name="Search" value="" placeholder="Search name, email, phone" aria-label="Username" aria-describedby="basic-addon1">
+			</div>
+		</div>
+		<div class="col-md-2">
+			<label class="form-label">Status</label>
+			<select name="IsActive" class="form-select">
+				<option value="">All Status</option>
+				<option value="true" selected="== true">Active</option>
+				<option value="false" selected=" == false">Graduated</option>
+			</select>
+		</div>
+		<div class="col-md-2">
+			<label class="form-label">Email</label>
+			<select name="EmailConfirmed" class="form-select">
+				<option value="">All Emails</option>
+				<option value="true" >Confirmed</option>
+				<option value="false">Unconfirmed</option>
+			</select>
+		</div>
+		<div class="d-flex gap-3 align-items-end">
+			<button class="btn btn-primary" type="submit">
+				<i class="fa-solid fa-filter"></i> Apply
+			</button>
+			<!-- Clear = go to Index without query string -->
+			<button  class="btn btn-info d-flex align-items-center">
+				<span class="material-symbols-outlined">cancel</span> Clear
+			</button>
+		</div>
+	</form>
+	<div class="card shadow border-0 rounded">
+		<div class="card-body p-0">
+			<div class="table-responsive">
+				<table class="table align-middle mb-0 overflow-auto">
+					<!-- Black/Dark header -->
+					<thead class="table-dark">
+						<tr>
+							<th>Name</th>
+							<th>Student code</th>
+							<th>Email</th>
+							<th>Email confirm</th>
+							<th>Phone</th>
+							<th>DoB</th>
+							<th>Address</th>
+							<th>Major</th>
+							<th>Group</th>
+							<th>Date issue</th>
+							<th>Status</th>
+							<th>GPA</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var s in Model)
+						{
+							<tr>
+								<td>@s.StudentName</td>
+								<td>@s.StudentCode</td>
+								<td>@s.StudentEmail</td>
+								<!-- Active / Inactive with colors -->
+								<td>
+									@if (s.StudentEmailConfirmed)
+									{
+										<span class="badge rounded-pill bg-success">Confirmed</span>
+									}
+									else
+									{
+										<span class="badge rounded-pill bg-danger">Unconfirmed</span>
+									}
+								</td>
+								<!-- Email Confirmed / Unconfirmed with colors -->
+								<td>@s.StudentPhone</td>
+								<td>@s.StudentDob</td>
+								<td>@s.StudentAddress</td>
+								<td>@s.StudentMajor</td>
+								<td>@s.StudentGroup</td>
+								<td>@s.StudentDateissue.ToString("yyyy-MM-dd")</td>
+								<td>@s.StudentStatus</td>
+								<td>@s.StudentGPA</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

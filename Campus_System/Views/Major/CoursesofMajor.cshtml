@@ -1,0 +1,66 @@
+﻿@model Campus_System.ViewModels.Major.MajorViewModel
+@{
+	ViewData["Titlte"] = $"{Model.MajorName} - Campus - System";
+}
+<div class="d-flex gap-2 justify-content-end me-2 mt-4">
+    <a asp-action="Major" class="btn btn-info">
+        <i class="fa-solid fa-backward-step"></i></i> Back to Major List
+    </a>
+</div>
+<div class="container mt-1">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="h3 mb-1 fw-bold text-primary">@Model.MajorName</h1>
+            <p class="text-muted mb-0">All courses of major.</p>
+        </div>
+    </div>
+
+    @* Display success/error messages *@
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @* Majors List Table *@
+    <div class="card shadow border-0 rounded">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 overflow-auto">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Course Description</th>
+                            <th>Major</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var c in Model.Courses)
+                            {
+                                <tr>
+                                    <td>@c.CourseName</td>
+                                    <td>@(c.CourseDescription ?? "N/A")</td>
+                                    <td>@c.MajorName</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No majors found. Add one above to get started.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

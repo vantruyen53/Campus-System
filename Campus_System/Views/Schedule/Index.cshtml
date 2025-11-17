@@ -1,0 +1,118 @@
+﻿@model List<Campus_System.ViewModels.Schedule.SemesterViewModel>
+@{
+	ViewData["Title"] = "Semester Management";
+}
+<div class=" container mt-2">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+        <div>
+            <h1 class="h4 fw-bold mb-1 text-primary">Semester Management</h1>
+            <p class="text-muted small mb-0">Create and Managemetn Semesters</p>
+        </div>
+    </div>
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <div class="accordion-item mt-2 mb-4">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Create New Semester
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <form method="post" asp-action="CreateNewSemestee" class="d-flex gap-3 my-3 align-items-end">
+                    @Html.AntiForgeryToken()
+                    <div class="col-md-3">
+                        <label class="form-label">Semeter Code</label>
+                        <div class="input-group">
+                            <span class="material-symbols-outlined input-group-text">groups</span>
+                            <input type="text" class="form-control" name="SemesterCode" placeholder="Name of semester" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Schooler Year</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+                            <input name="SchoolYear" class="form-control" />
+                        </div>
+                        <span class="text-danger"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Start Date</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+                            <input name="StartDate" type="date" class="form-control" />
+                        </div>
+                        <span class="text-danger"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">End Date</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+                            <input name="StartDate" type="date" class="form-control" />
+                        </div>
+                        <span class="text-danger"></span>
+                    </div>
+                    <div class="d-flex gap-3 align-items-end">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fa-solid fa-plus"></i> Add
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow border-0 rounded">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 overflow-auto">
+                    <thead class="table-dark">
+                        <tr class="text-start">
+                            <th style="width: 20%">Semester code</th>
+                            <th style="width: 20%">School Year</th>
+                            <th style="width: 20%">Start Date</th>
+                            <th style="width: 20%">End Date</th>
+                            <th style="width: 20%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var g in Model)
+                            {
+                                <tr class="@g.SemesterId">
+                                    <td>@g.SemesterCode</td>
+                                    <td>@g.SchoolYear</td>
+                                    <td>@g.StartDate.ToString("MM-dd-yyyy")</td>
+                                    <td>@g.EndDate.ToString("MM-dd-yyyy")</td>
+                                    <td class="text-end">
+                                        <a asp-action="SetSchedule"
+                                           asp-route-semesterId="@g.SemesterId"
+                                           class="btn btn-sm btn-outline-info me-2">
+                                            Set Schedule
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No Semester found. Add one above to get started.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

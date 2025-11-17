@@ -1,0 +1,148 @@
+﻿@model Campus_System.ViewModels.Groups.GroupAddNewMemberViewModel
+@{
+    ViewData["Title"] = $"Add Member | {Model.GroupCode}";
+}
+
+<div class="container mt-1">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="h3 mb-1 fw-bold text-primary">Assign Teachers to Courses</h1>
+            <h5 class="text-muted mb-0">Group: <strong>@Model.GroupCode</strong> - Major: <strong>@Model.MajorName</strong></h5>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Groups" class="btn btn-info">
+                <i class="fa-solid fa-backward-step"></i> Back to Groups
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Courses != null && Model.Courses.Any())
+    {
+        @if (Model.Teachers == null || !Model.Teachers.Any())
+        {
+            <div class="alert alert-warning">
+                <i class="fa-solid fa-exclamation-triangle"></i> No teachers available for major: <strong>@Model.MajorName</strong>. Please add teachers to this major first.
+            </div>
+        }
+
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fa-solid fa-book"></i> All Courses for @Model.MajorName</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 5%">#</th>
+                                <th style="width: 25%">Course Name</th>
+                                <th style="width: 35%">Description</th>
+                                <th style="width: 20%">Assigned Teacher</th>
+                                <th style="width: 15%" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int index = 1;
+                            }
+                            @foreach (var course in Model.Courses)
+                            {
+                                // Tìm teacher hiện tại được assign cho course này (nếu có)
+                                var assignedTeacher = Model.AssignedCourses?.FirstOrDefault(ac => ac.CourseId == course.CourseId);
+                                var currentTeacherId = assignedTeacher?.TeacherId ?? 0;
+
+                                <tr>
+                                    <td class="align-middle">@index</td>
+                                    <td class="align-middle">
+                                        <strong class="text-primary">@course.CourseName</strong>
+                                    </td>
+                                    <td class="align-middle">
+                                        <small class="text-muted">@(string.IsNullOrEmpty(course.CourseDescription) ? "No description" : course.CourseDescription)</small>
+                                    </td>
+                                    <td class="align-middle">
+                                        @if (assignedTeacher != null && assignedTeacher.TeacherId.HasValue)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="fa-solid fa-user-check"></i> @assignedTeacher.TeacherName
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                <i class="fa-solid fa-user-xmark"></i> Not Assigned
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="align-middle">
+                                        <form method="post" asp-action="ActionAddMember" class="d-flex gap-2 align-items-center">
+                                            @* Hidden fields *@
+                                            <input type="hidden" name="groupId" value="@Model.GroupId" />
+                                            <input type="hidden" name="courseId" value="@course.CourseId" />
+
+                                            @* Dropdown teacher *@
+                                            <select name="teacherId" class="form-select form-select-sm" required style="min-width: 150px;">
+                                                <option value="">-- Select Teacher --</option>
+                                                @if (Model.Teachers != null)
+                                                {
+                                                    foreach (var teacher in Model.Teachers)
+                                                    {
+                                                        <option value="@teacher.TeacherId" selected="@(teacher.TeacherId == currentTeacherId)">
+                                                            @teacher.TeacherName
+                                                        </option>
+                                                    }
+                                                }
+                                            </select>
+
+                                            @* Submit button *@
+                                            <button type="submit" class="btn btn-sm btn-success" title="Assign/Update Teacher">
+                                                <i class="fa-solid fa-check"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                index++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fa-solid fa-info-circle"></i> No courses available for major: <strong>@Model.MajorName</strong>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+
+        // Optional: Confirmation before assigning
+        $('form').on('submit', function(e) {
+            var teacherSelect = $(this).find('select[name="teacherId"]');
+            if (!teacherSelect.val()) {
+                e.preventDefault();
+                alert('Please select a teacher!');
+                return false;
+            }
+        });
+    </script>
+}

@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Campus System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Campus_System.styles.css" asp-append-version="true" />
+</head>
+<style>
+    .modal-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+</style>
+<body>
+    <div class="d-flex">
+        <nav class="position-relative">
+            <div class="navbar-container">
+                <ul class="navbar-item-list list-unstyled">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+
+                        @* Profile  *@
+                        <li class="nav-item nav-caption">PROFILE</li>
+
+                        <li class="nav-item nav-hasmenu active">
+                            <a asp-controller="Profile" asp-action="Index">
+                                <span class="material-symbols-outlined">article_person</span>
+                                <div class="txt">Profile Management</div>
+                            </a>
+                        </li>
+
+                        @* GROUP *@
+                        <li class="nav-item nav-caption">GROUP INFORMATION</li>
+
+                        <li class="nav-item nav-hasmenu ">
+                            <a asp-controller="Schedule" asp-action="Author">
+                                <span class="material-symbols-outlined">calendar_month</span>
+                                <div class="txt">Schedule</div>
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item nav-hasmenu ">
+                                <a asp-controller="Major" asp-action="Major">
+                                    <span class="material-symbols-outlined">history_edu</span>
+                                    <div class="txt">Major</div>
+                                </a>
+                            </li>
+                        }
+                        <li class="nav-item nav-hasmenu ">
+                            <a asp-controller="Courses" asp-action="Author">
+                                <span class="material-symbols-outlined">bookmark_stacks</span>
+                                <div class="txt">Courses</div>
+                            </a>
+                        </li>
+
+                        <li class="nav-item nav-caption">ACTIVITY</li>
+                        <li class="nav-item nav-hasmenu ">
+                            <a asp-controller="FeedBack" asp-action="Author">
+                                <span class="material-symbols-outlined">3p</span>
+                                <div class="txt">Feedback</div>
+                            </a>
+                        </li>
+                        @if (User.IsInRole("Teacher"))
+                        {
+                            <li class="nav-item nav-hasmenu ">
+                                <a asp-controller="RollCall" asp-action="Index">
+                                    <span class="material-symbols-outlined">group_search</span>
+                                    <div class="txt">Roll Call</div>
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item nav-caption">MANAGEMENT</li>
+                            <li class="nav-item nav-hasmenu ">
+                                <a asp-controller="Update" asp-action="UpdateStudent">
+                                    <span class="material-symbols-outlined">person_shield</span>
+                                    <div class="txt">User Management</div>
+                                </a>
+                            </li>
+                            <li class="nav-item nav-hasmenu ">
+                                <a asp-controller="AccountUSer" asp-action="StudentAccount">
+                                    <span class="material-symbols-outlined">contact_mail</span>
+                                    <div class="txt">Account Management</div>
+                                </a>
+                            </li>
+                            <li class="nav-item nav-hasmenu ">
+                                <a asp-controller="Groups" asp-action="Groups">
+                                    <span class="material-symbols-outlined">diversity_3</span>
+                                    <div class="txt">Group Management</div>
+                                </a>
+                            </li>
+                        }
+                        <li class="nav-item nav-caption">
+                            <a asp-controller="Account" asp-action="Logout" class="d-flex" style="gap:10px">
+                                <span class="material-symbols-outlined">logout</span>
+                                <div class="txt">LOG OUT</div>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </nav>
+        <main role="main" class="pb-3">
+            @RenderBody()
+            <footer class="border-top footer position-relative text-muted">
+                <div class="container text-center">
+                    &copy; 2025 - Nguyen Van Truyen. Student Management Infomation System Application  - <a href="https://github.com/vantruyen53">Github</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Feedback.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

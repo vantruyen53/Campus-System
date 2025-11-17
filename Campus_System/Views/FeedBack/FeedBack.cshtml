@@ -1,0 +1,122 @@
+﻿@using Campus_System.Models.GroupModels
+@model Campus_System.ViewModels.FeedBack.StudentFeedBackViewModel;
+@{
+	ViewData["Title"] = "FeedBack";
+}
+<div class="container mt-1">
+    <div class="border-bottom pb-3">
+        <h1 class="h3 mb-1 fw-bold text-primary">Student FeedBack</h1>
+        <h5 class="text-muted mb-0">Let We Know Your Expeiences</h5>
+    </div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger alert-dismissible fade show small text-center" role="alert">
+            <strong>Please fix the errors below and try again:</strong>
+            <ul class="mb-0 mt-2">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <h4 class="mt-4 mb-1 fw-bold text-primary">Create New FeedBack</h4>
+    <form method="post" asp-action="CreateFeedBack" asp-controller="FeedBack" class="d-flex gap-3 my-3 align-items-end">
+
+        <div class="col-md-2">
+            <label asp-for=Category" class="form-label">Category</label>
+            <select asp-for="Category" asp-items="@Html.GetEnumSelectList<FeedbackCategory>()" name="Category" class="form-select">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for=Rating" class="form-label">Rating</label>
+            <select asp-for="Rating" asp-items="@Html.GetEnumSelectList<RatingLevel>()" class="form-select">
+                <option value="">-- Select Rating --</option>
+            </select>
+            <span asp-validation-for="Rating" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Content</label>
+            <div class="input-group">
+                <span class="material-symbols-outlined input-group-text">history_edu</span>
+                <input type="text" class="form-control" name="Content" placeholder="Your experiences" required>
+            </div>
+        </div>
+
+        <div class="d-flex gap-3 align-items-end">
+            <button class="btn btn-primary" type="submit">
+                <i class="fa-solid fa-plus"></i> Add
+            </button>
+        </div>
+    </form>
+    <div class="card shadow border-0 rounded">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 overflow-auto">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Category</th>
+                            <th>Rating</th>
+                            <th>Content</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.ListFeedbacks != null && Model.ListFeedbacks.Any())
+                        {
+                            @foreach (var f in Model.ListFeedbacks)
+                            {
+                                <tr>
+                                    <td>@f.Category</td>
+                                    <td>
+                                        @if (f.Rating == RatingLevel.VeryGood)
+                                        {
+                                            <span class="badge bg-success">@f.Rating</span>
+                                        }
+                                        else if (f.Rating == RatingLevel.Good)
+                                        {
+                                            <span class="badge bg-primary">@f.Rating</span>
+                                        }
+                                        else if (f.Rating == RatingLevel.Normal)
+                                        {
+                                            <span class="badge bg-warning">@f.Rating</span>
+                                        }
+                                        else if (f.Rating == RatingLevel.Bad)
+                                        {
+                                            <span class="badge bg-danger">@f.Rating</span>
+                                        }
+                                    </td>
+                                    <td>@f.Content</td>
+                                    <td >@f.CreatedAt</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No Feedback found. Wait a student add new feedback
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

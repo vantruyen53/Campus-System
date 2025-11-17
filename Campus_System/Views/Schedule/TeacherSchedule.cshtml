@@ -1,0 +1,73 @@
+﻿@using Campus_System.Models.GroupModels;
+@model Campus_System.ViewModels.Schedule.ScheduleViewModel
+@{
+	ViewData["Title"] = $"Schedule";
+}
+<div class="container mt-2">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="h3 mb-1 fw-bold text-primary">View Teacher Schedule</h1>
+            <p class="text-muted mb-0">@Model.TeacherName Schedule - @Model.SemesterName</p>
+        </div>
+    </div>
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if(Model?.Schedules != null && Model.Schedules.Any())
+    {
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fa-solid fa-book"></i> Schedule for @Model.TeacherName</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered border-secondary mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 16%" class=text-center">Slot</th>
+                                @foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
+                                {
+                                    <th style="width: 12%" class="text-center">@day</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (TimeSlot slot in Enum.GetValues(typeof(TimeSlot)))
+                            {
+                                <tr>
+                                    <td class="table-secondary">@slot (@slot.GetDisplayName())</td>
+                                    @foreach(var x in Model.Schedules)
+                                    {
+                                        @foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
+                                        {
+                                            @if (x.DayOfWeek == day && x.TimeSlot == slot)
+                                            {
+                                                <td>@x.Room - @x.GroupName - @x.CourseName</td>
+                                            }
+                                            else
+                                            {
+                                                <td></td>
+                                            }
+                                        }
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fa-solid fa-info-circle"></i> No Schedule Set For Teacher: <strong>@Model.TeacherName</strong>
+        </div>
+    }
+</div>

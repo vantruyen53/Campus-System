@@ -1,0 +1,130 @@
+﻿@using Campus_System.Models.GroupModels
+@model List<Campus_System.ViewModels.FeedBack.FeedBackVIewModel>;
+@{
+	ViewData["Title"] = "FeedBack";
+}
+<div class="container mt-1">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="h3 mb-1 fw-bold text-primary">Assign Teachers to Courses</h1>
+            <h5 class="text-muted mb-0">View all Feedback of students</h5>
+        </div>
+    </div>
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <div class="card">
+        <div class="card-body p-0">
+             <div class="table-responsive">
+                 <table class="table mb-0">
+                     <thead class="table-light">
+                            <tr>
+                                <th style="width: 5%">#</th>
+                                <th style="width: 20%">Assessor </th>
+                                <th style="width: 25%">Category</th>
+                                <th style="width: 15%">Rating</th>
+                                <th style="width: 20%" class="text-center">Feedback Date</th>
+                                <th style="width: 15%">Action</th>
+                            </tr>
+                     </thead>
+                     <tbody>
+                        @if (Model != null && Model.Any())
+                        {   int index = 1;
+                            foreach (var f in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle" >@index</td>
+                                    <td>
+                                        <strong>@f.StudentName</strong>
+                                    </td>
+                                    <td class="align-middle">@f.Category</td>
+                                    <td class="align-middle">
+                                        @if (f.Rating == RatingLevel.VeryGood)
+                                        {
+                                            <span class="badge bg-success" >@f.Rating</span>
+                                        }
+                                        else if (f.Rating == RatingLevel.Good)
+                                        {
+                                            <span class="badge bg-primary">@f.Rating</span>
+                                        }
+                                        else if (f.Rating == RatingLevel.Normal)
+                                        {
+                                            <span class="badge bg-warning">@f.Rating</span>
+                                        }
+                                        else if (f.Rating == RatingLevel.Bad)
+                                        {
+                                            <span class="badge bg-danger">@f.Rating</span>
+                                        }
+                                    </td>
+                                    <td class="align-middle" >@f.CreatedAt</td>
+                                    <td class="align-middle">
+                                        <button type="button"
+                                                class="btn btn-outline-primary view-detail-fb-btn"
+                                            data-index="@index"
+                                            data-student-name="@f.StudentName"
+                                            data-category="@f.Category"
+                                            data-rating="@f.Rating"
+                                            data-create-at="@f.CreatedAt"
+                                            data-content="@f.Content">View Detail</button>
+                                    </td>
+                                </tr>
+                                index++;
+                            }
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                                <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill" /></svg>
+                                <div>
+                                    No FeedBack Send
+                                </div>
+                            </div>
+                        }
+                     </tbody>
+                 </table>
+             </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="feedbackDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-comment-dots"></i> Feedback Details - <strong id="modal-index"></strong></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h4 class="fw-bold" id="modal-category"></h4>
+                            <h6 class="text-muted mb-2">
+                                <i class="fas fa-user"></i> <strong id="modal-studentName"></strong>
+                                <i class="fas fa-calendar"></i><span id="modal-createAt"></span>
+                            </h6>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h5 class="badge badge-category me-2" id="modal-rating"></h5>
+                    </div>
+                </div>
+                <hr>
+                <div class="mb-4" >
+                    <h6 class="fw-bold mb-2">Feedback Content:</h6>
+                    <p id="modal-content" style="min-height: 200px" class="border p-2">
+                    </p>
+                </div>
+                <hr>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="view-detail-btn" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

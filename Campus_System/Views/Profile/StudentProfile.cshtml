@@ -1,0 +1,73 @@
+﻿@model Campus_System.ViewModels.Profile.StudentDetailsViewModel; 
+
+@{
+	ViewData["Title"] = $"{Model.StudentName} - Campus System";
+}
+
+<div id="user-profile-container" class=" pt-5 pb-2 px-4">
+	<header class="profile-frame mb-4">
+		<div class="infor-summary d-flex gap-4 align-items-center">
+			<div class="infor-avt">
+				<img src="https://icon-library.com/images/anonymous-avatar-icon/anonymous-avatar-icon-25.jpg" />
+			</div>
+			<div class="infor-sub">
+				<h3 class="user-name">@Model.StudentName</h3>
+				<ul>
+					<li id="user-code">@Model.StudentCode</li>
+					<li id="user-major">@Model.StudentMajor</li>
+				</ul>
+			</div>
+		</div>
+	</header>
+	<section class="profile-frame">
+		<div class="infor-table">
+			<div class="title-table">
+				<span class="material-symbols-outlined">article_person</span>
+				Student Information
+			</div>
+			<ul class="list-item-table">
+				<li class="i-row">
+					<span class="i-title">Student code</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentCode" name="studentcode"/>
+				</li>
+				<li class="i-row">
+					<span class="i-title">Email</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentEmail" name="studentemail" />
+				</li>
+				<li class="i-row">
+					<span class="i-title">Major</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentMajor" name="studentmajor" />
+				</li>
+				<li class="i-row">
+					<span class="i-title">Date of Birth</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentDob" name="studentdob" />
+				</li>
+				<li class="i-row">
+					<span class="i-title">Phone</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentPhone" name="studentphone" />
+				</li>
+
+				<li class="i-row">
+					<span class="i-title">Address</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentAddress" name="studentgpe">
+				</li>
+				<li class="i-row">
+					<span class="i-title">Status</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentStatus" name="studentstatus" />
+				</li>
+				<li class="i-row">
+					<span class="i-title">Date Issue</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentDateissue" name="student_date_Issue" />
+				</li>
+				<li class="i-row">
+					<span class="i-title">GPA</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentGPA" name="studentgpe">
+				</li>
+				<li class="i-row">
+					<span class="i-title">Group</span>
+					<input class="i-value" type="text" disabled placeholder="" value="@Model.StudentGroup" name="studentgpe">
+				</li>
+			</ul>
+		</div>
+	</section>
+</div>

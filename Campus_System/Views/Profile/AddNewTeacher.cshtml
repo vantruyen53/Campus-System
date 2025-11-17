@@ -1,0 +1,145 @@
+﻿@model Campus_System.ViewModels.Profile.TeacherDetailViewModel;
+
+@{
+	ViewData["Title"] = $"{Model.TeacherName} - Campus System";
+}
+<div class="container mt-1">
+	<!-- Page header -->
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+		<div>
+			<h1 class="h4 fw-bold mb-1 text-primary">Create User</h1>
+			<p class="text-muted small mb-0">Add a new user account, set credentials, and define initial status flags.</p>
+		</div>
+		<div class="d-flex gap-2">
+			<a asp-action="TeacherProfileManagement" class="btn btn-info">
+				<i class="fa-solid fa-backward-step"></i></i> Back to Teachers List
+			</a>
+		</div>
+	</div>
+	<div>
+		 @if (TempData["Message"] != null)
+		 {
+			 var messageType = TempData["MessageType"]?.ToString() ?? "success";
+			 var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+
+			 <div class="alert @alertClass alert-dismissible fade show" role="alert">
+				 @TempData["Message"]
+				 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			 </div>
+		 }
+			<div class="card shadow border-0 rounded">
+				<div class="card-header bg-dark text-white d-flex align-items-center gap-3">
+					<span class="material-symbols-outlined text-white">person_add</span> New Teacher Information
+				</div>
+				<div class="card-body">
+					<form asp-action="AddNewTeacher" method="post" novalidate>
+						<div class="row g-3">
+							<!-- Teacher Name -->
+							<div class="col-md-6">
+								<label class="form-label">Teacher name</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">person</span></span>
+									<input name="TeacherName"  class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>
+							<!-- User code-->
+							<div class="col-md-6">
+								<label class="form-label">Teacher code</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">deployed_code_account</span></span>
+									<input name="TeacherCode" class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>	
+							<!-- Email -->
+							<div class="col-md-6">
+								<label class="form-label">Email</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">mail</span></span>
+									<input name="TeacherEmail" class="form-control" type="email" autocomplete="email" />
+								</div>
+								<span  class="text-danger"></span>
+							</div>
+							<!-- Phone -->
+							<div class="col-md-6">
+								<label class="form-label">Phone</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">settings_phone</span></span>
+									<input name="TeacherPhone" class="form-control"  type="tel"/>
+								</div>
+								<span class="text-danger"></span>
+							</div
+							<!-- DoB -->
+							<div class="col-md-6">
+								<label class="form-label">Date of Birth</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+									<input name="TeacherDob" class="form-control" type="date" autocomplete="phone" />
+								</div>
+								<span class="text-danger"></span>
+							</div>
+							<!-- Address-->
+							<div class="col-md-6">
+								<label class="form-label">Address</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">home_pin</span></span>
+									<input name="TeacherAddress" class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>
+
+							@* Date issue *@
+							<div class="col-md-6">	
+								<label class="form-label">Date issue</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+									<input name="TeacherDateissue" class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>
+
+							<!--Major -->	
+						@if (Model?.Majors != null)
+						{
+							<div class="col-md-6">
+								<label asp-for="TeacherMajorId" class="form-label">Majors</label>
+								<select asp-for = "TeacherMajorId" asp-items="@(new SelectList(Model.Majors, "Id", "MajorName"))" name ="TeacherMajorId" class="form-select">
+									<option value="">-- Select Major --</option>
+								</select>
+								<span  asp-validation-for="TeacherMajorId" class="text-danger"></span>
+							</div>
+						}
+						else{
+							<i>Can't get Majors list</i>
+						}
+
+
+
+							<!-- IsActive + EmailConfirmed same row -->
+							<div class="d-flex align-items-center gap-4">
+								<div class="form-check form-switch mb-2">
+									<input class="form-check-input" type="checkbox" name="IsActive" id="IsActive" value="true" checked>
+									<input type="hidden" name="IsActive" value="false">
+									<label class="form-check-label" for="IsActive">Is Active?</label>
+								</div>
+								<div class="d-flex gap-2 form-check form-switch">
+									<input class="form-check-input" />
+									<label class="form-check-label">Email confirmed?</label>
+								</div>
+							</div>
+						</div>
+						<!-- Actions -->
+						<div class="d-flex justify-content-end gap-2 mt-4">
+							<button class="btn btn-primary">
+								<i class="bi bi-person-check me-1"></i> Create Teacher
+							</button>
+							<a asp-action="TeacherProfileManagement" class="btn btn-info">
+								<i class="bi bi-x-circle me-1"></i> Cancel
+							</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+</div>

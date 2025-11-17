@@ -1,0 +1,52 @@
+﻿
+    #user-profile-container .profile-frame:first-child {
+        background-color: #fff;
+        border-radius: 10px;
+        border: 1px dashed black;
+
+    }
+#user-profile-container .infor-summary{
+    padding:20px;
+    height: 250px;
+}
+#user-profile-container .infor-avt img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+}
+    #user-profile-container .infor-sub ul{
+/*        margin-left: 30px;*/
+        color: black;
+        font-size: 16px;
+        line-height: 2;
+        font-weight:400;
+        letter-spacing:1px;
+    }
+    #user-profile-container .i-row {
+        display: flex;
+        border: 1px solid lightgray;
+        line-height: 3;
+    }
+    #user-profile-container .i-title {
+        padding: 0 10px;
+        width: 200px;
+        background-color: rgba(0,0,0,0.1);
+        font-weight: 500;
+    }
+    #user-profile-container .i-value {
+        padding: 0 10px;
+        color: #6e6e6e;
+        flex-grow: 1;
+    }
+#user-profile-container .title-table{
+    color: #fff;
+    background-color: var(--SIMS);
+    font-size: 20px;
+    font-weight:400;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    line-height:2.5;
+    padding-left:20px;
+    border-radius: 10px 10px 0 0;
+}

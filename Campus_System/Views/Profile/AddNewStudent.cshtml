@@ -1,0 +1,148 @@
+﻿@model Campus_System.ViewModels.Profile.StudentDetailsViewModel;
+
+@{
+	ViewData["Title"] = $"{Model.StudentName} - Campus System";
+}
+<div class="container mt-1">
+	<!-- Page header -->
+	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+		<div>
+			<h1 class="h4 fw-bold mb-1 text-primary">Create User</h1>
+			<p class="text-muted small mb-0">Add a new user account, set credentials, and define initial status flags.</p>
+		</div>
+		<div class="d-flex gap-2">
+			<a asp-action="StudentProfileManagement" class="btn btn-info">
+				<i class="fa-solid fa-backward-step"></i></i> Back to Student List
+			</a>
+		</div>
+	</div>
+	<div>
+		 @if (TempData["Message"] != null)
+		 {
+			 var messageType = TempData["MessageType"]?.ToString() ?? "success";
+			 var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+
+			 <div class="alert @alertClass alert-dismissible fade show" role="alert">
+				 @TempData["Message"]
+				 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			 </div>
+		 }
+			<div class="card shadow border-0 rounded">
+				<div class="card-header bg-dark text-white d-flex align-items-center gap-3">
+					<span class="material-symbols-outlined text-white">person_add</span> New Student Information
+				</div>
+				<div class="card-body">
+					<form asp-action="AddNewStudent" method="post" novalidate>
+						<div class="row g-3">
+							<!-- User Name -->
+							<div class="col-md-6">
+								<label class="form-label">Student name</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">person</span></span>
+									<input name="StudentName" class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>
+							<!-- User code-->
+							<div class="col-md-6">
+								<label class="form-label">Student code</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">deployed_code_account</span></span>
+									<input name="StudentCode" class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>	
+							<!-- Email -->
+							<div class="col-md-6">
+								<label class="form-label">Email</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">mail</span></span>
+									<input name="StudentEmail" class="form-control"  type="email" autocomplete="email" />
+								</div>
+								<span  class="text-danger"></span>
+							</div>
+							<!-- Phone -->
+							<div class="col-md-6">
+								<label class="form-label">Phone</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">settings_phone</span></span>
+									<input name="StudentPhone" class="form-control"  type="tel"/>
+								</div>
+								<span class="text-danger"></span>
+							</div
+							<!-- DoB -->
+							<div class="col-md-6">
+								<label class="form-label">Date of Birth</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+									<input name="StudentDob" class="form-control" type="date" autocomplete="phone" />
+								</div>
+								<span class="text-danger"></span>
+							</div>
+							<!-- Address + Group same row -->
+							<div class="col-md-6">
+								<label class="form-label">Address</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">home_pin</span></span>
+									<input name="StudentAddress" class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>
+
+							<!--Group-->	
+							<div class="col-md-6">
+								<label asp-for="StudentGroupid" class="form-label">Group</label>
+								<select asp-for = "StudentGroupid" asp-items="@(new SelectList(Model.Groups, "Id", "Name"))" name ="StudentGroupid" class="form-select">
+									<option value="">-- Select Group --</option>
+								</select>
+								<span  asp-validation-for="StudentGroupid" class="text-danger"></span>
+							</div>
+							
+							<!-- Major -->	
+							<div class="col-md-6">
+								<label asp-for="StudentMajorId" class="form-label">Major</label>
+								<select asp-for = "StudentMajorId" asp-items="@(new SelectList(Model.Majors, "Id", "MajorName"))" name ="StudentMajorId" class="form-select">
+									<option value="">-- Select Major --</option>
+								</select>
+								<span asp-validation-for="StudentMajorId" class="text-danger"></span>
+							</div>
+
+							@* Date issue *@
+							<div class="col-md-6">	
+								<label class="form-label">Date issue</label>
+								<div class="input-group">
+									<span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+									<input name="StudentDateissue" class="form-control"/>
+								</div>
+								<span class="text-danger"></span>
+							</div>
+
+
+
+							<!-- IsActive + EmailConfirmed same row -->
+							
+							<div class="col-md-6 d-flex align-items-center gap-4">
+								<div class="form-check form-switch mb-2">
+									<input class="form-check-input" type="checkbox" name="IsActive" id="IsActive" value="true" checked>
+									<label class="form-check-label" for="IsActive">Is Active?</label>
+								</div>
+								<div class="form-check form-switch mb-2">
+									<input class="form-check-input" type="checkbox" name="TeacherEmailConfirmed" id="IsActive" value="false" checked>
+									<label class="form-check-label" for="IsActive">Email Confirmed?</label>
+								</div>
+							</div>
+						</div>
+						<!-- Actions -->
+						<div class="d-flex justify-content-end gap-2 mt-4">
+							<button class="btn btn-primary">
+								<i class="bi bi-person-check me-1"></i> Create Student
+							</button>
+							<a asp-action="StudentProfileManagement" class="btn btn-info">
+								<i class="bi bi-x-circle me-1"></i> Cancel
+							</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+</div>

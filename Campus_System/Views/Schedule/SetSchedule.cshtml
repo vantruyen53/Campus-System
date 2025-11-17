@@ -1,0 +1,124 @@
+﻿@using Campus_System.Models.GroupModels;
+@model Campus_System.ViewModels.Schedule.ScheduleViewModel
+@{
+	ViewData["Title"] = $"{Model.SemesterName} - Set Schedule";
+}
+<div class="container-fluid mt-1">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="h3 mb-1 fw-bold text-primary">
+                <i class="fas fa-calendar-alt"></i> Schedule Management
+            </h1>
+            <h5 class="text-muted mb-0">Semester: <strong>@Model.SemesterName</strong></h5>
+        </div>
+    </div>
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (Model.SemesterId.HasValue)
+    {
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-list"></i> Class Schedules</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="10%">Group</th>
+                                <th width="15%">Course</th>
+                                <th width="12%">Teacher</th>
+                                <th width="12%">Day</th>
+                                <th width="12%">Room</th>
+                                <th width="15%">Time Slot</th>
+                                <th width="12%" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach( var schedule in Model.Schedules)
+                            {
+                                <tr>
+                                    <td class="align-middle"><strong class="text-primary">@schedule.GroupName</strong></td>
+                                    <td class="align-middle">@schedule.CourseName</td>
+                                    <td class="align-middle"> <small class="text-muted">@schedule.TeacherName</small></td>
+                                    <form method="post" asp-action="CreateOrUpdate">
+                                        <input type="hidden" name="GroupCourseId" value="@schedule.GroupCourseId" />
+                                        <input type="hidden" name="SemesterId" value="@Model.SemesterId" />
+                                        <td>
+                                            <select name="DayOfWeek" class="form-select form-select-sm" required>
+                                                <option value="">Day</option>
+                                                @foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
+                                                {
+                                                    <option value="@day" selected="@(schedule.DayOfWeek == day)">
+                                                        @day.ToString()
+                                                    </option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td class="align-middle">
+                                            <select name="Room" class="form-select form-select-sm" required>
+                                                <option value="">Room</option>
+                                                @foreach (Rooms room in Enum.GetValues(typeof(Rooms)))
+                                                {
+                                                    var displayName = room.GetType()
+                                                    .GetMember(room.ToString())[0]
+                                                    .GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.DisplayAttribute), false)
+                                                    .FirstOrDefault() as System.ComponentModel.DataAnnotations.DisplayAttribute;
+
+                                                    <option value="@room" selected="@(schedule.Room == room)">
+                                                        @(displayName?.Name ?? room.ToString())
+                                                    </option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td class="align-middle">
+                                            <select name="TimeSlot" class="form-select form-select-sm" required>
+                                                <option value="">Time</option>
+                                                @foreach (TimeSlot slot in Enum.GetValues(typeof(TimeSlot)))
+                                                {
+                                                    var displayName = slot.GetType()
+                                                    .GetMember(slot.ToString())[0]
+                                                    .GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.DisplayAttribute), false)
+                                                    .FirstOrDefault() as System.ComponentModel.DataAnnotations.DisplayAttribute;
+
+                                                    <option value="@slot" selected="@(schedule.TimeSlot == slot)">
+                                                        @(displayName?.Name ?? slot.ToString())
+                                                    </option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td class="align-middle text-center">
+                                            <button type="submit" class="btn btn-sm btn-success me-1">
+                                                <i class="fas fa-save"></i> Save
+                                            </button>
+                                        </td>
+                                    </form>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> Please select a semester to manage schedules.
+        </div>
+    }
+</div>
+@section Scripts {
+    <script>
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    </script>
+}

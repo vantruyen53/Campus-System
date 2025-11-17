@@ -1,0 +1,131 @@
+﻿@model Campus_System.ViewModels.Groups.GroupsViewModel
+@{
+	ViewData["Title"] = "Groups - Campust System";
+}
+<div class="container mt-1">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="h3 mb-1 fw-bold text-primary">Groups Administration</h1>
+            <p class="text-muted mb-0">View, create, and manage groups.</p>
+        </div>
+    </div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var modelStateEntry in ViewData.ModelState.Values)
+                {
+                    @foreach (var error in modelStateEntry.Errors)
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <div class="accordion-item  mb-4">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Create New Group
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <form method="post" asp-action="CreateNewGroup" class="d-flex gap-3 my-3 align-items-end">
+                    @Html.AntiForgeryToken()
+                    <div class="col-md-2">
+                        <label class="form-label">Group Code</label>
+                        <div class="input-group">
+                            <span class="material-symbols-outlined input-group-text">groups</span>
+                            <input type="text" class="form-control" name="GroupCode" placeholder="Name of group" required>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Start Year</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+                            <input name="StartYear" class="form-control" />
+                        </div>
+                        <span class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">End Year</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><span class="material-symbols-outlined">event</span></span>
+                            <input name="EndYear" class="form-control" />
+                        </div>
+                        <span class="text-danger"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label asp-for=MajorId" class="form-label">Major</label>
+                        <select asp-for="MajorId" asp-items="@(new SelectList(Model.Majors, "Id", "MajorName"))" name="MajorId" class="form-select">
+                            <option value="">-- Select Major --</option>
+                        </select>
+                        <span asp-validation-for="MajorId" class="text-danger"></span>
+                    </div>
+                    <div class="d-flex gap-3 align-items-end">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fa-solid fa-plus"></i> Add
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow border-0 rounded">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 overflow-auto">
+                    <thead class="table-dark">
+                        <tr class="text-center">
+                            <th>Group code</th>
+                            <th>Major</th>
+                            <th>Start Year</th>
+                            <th>End Year</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var g in Model.Groups)
+                            {
+                                <tr class="@g.Id">
+                                    <td>@g.GroupCode</td>
+                                    <td>@g.MajorName</td>
+                                    <td>@g.StartYear</td>
+                                    <td>@g.EndYear</td>
+                                    <td class="text-end">
+                                        <a asp-action="AddMember"
+                                           asp-route-GroupId="@g.Id"
+                                           class="btn btn-sm btn-outline-info me-2">
+                                            Apply Member
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No Courses found. Add one above to get started.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+﻿@model Campus_System.ViewModels.Course.CourseManagementViewModel
+@{
+	ViewData["Title"] = "Course - Campus System";
+}
+
+<div class="container mt-1">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-2 border-bottom">
+        <div>
+            <h1 class="h3 mb-1 fw-bold text-primary">Courses Administration</h1>
+            <p class="text-muted mb-0">Search, filter, and manage courses.</p>
+        </div>
+    </div>
+
+    @* Display success/error messages *@
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "success";
+        var alertClass = messageType == "error" ? "alert-danger" : "alert-success";
+
+        <div class="alert @alertClass alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @* Create new Major Form *@
+    <h3 class="h3 mb-1 fw-bold text-primary">Create New Course</h3>
+    <form method="post" asp-action="CreateNewCourse" asp-controller="Courses" class="d-flex gap-3 my-3 align-items-end">
+        @Html.AntiForgeryToken()
+
+        <div class="col-md-3">
+            <label class="form-label">Course name</label>
+            <div class="input-group">
+                <span class="material-symbols-outlined input-group-text">history_edu</span>
+                <input type="text" class="form-control" name="CourseName" placeholder="Name of course" required>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Course description</label>
+            <div class="input-group">
+                <span class="material-symbols-outlined input-group-text">history_edu</span>
+                <input type="text" class="form-control" name="CourseDescription" placeholder="Description of course">
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for=MajorId" class="form-label">Major</label>
+            <select asp-for="MajorId" asp-items="@(new SelectList(Model.Majors, "Id", "MajorName"))" name="MajorId" class="form-select">
+                <option value="">-- Select Course --</option>
+            </select>
+            <span asp-validation-for="MajorId" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-3 align-items-end">
+            <button class="btn btn-primary" type="submit">
+                <i class="fa-solid fa-plus"></i> Add
+            </button>
+        </div>
+    </form>
+
+    @* Majors List Table *@
+    <div class="card shadow border-0 rounded">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 overflow-auto">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Course Description</th>
+                            <th>Major</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var c in Model.Courses)
+                            {
+                                <tr>
+                                    <td>@c.CourseName</td>
+                                    <td>@(c.CourseDescription ?? "N/A")</td>
+                                    <td>@c.MajorName</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No Courses found. Add one above to get started.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
