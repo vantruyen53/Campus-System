@@ -41,19 +41,25 @@
                             @foreach (TimeSlot slot in Enum.GetValues(typeof(TimeSlot)))
                             {
                                 <tr>
-                                    <td class="table-secondary">@slot (@slot.GetDisplayName())</td>
-                                    @foreach(var x in Model.Schedules)
+                                    <td class="table-secondary text-center">
+                                        <strong>@slot.GetDisplayName()</strong>
+                                    </td>
+
+                                    @foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
                                     {
-                                        @foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
+                                        var schedule = Model.Schedules
+                                        .FirstOrDefault(s => s.TimeSlot == slot && s.DayOfWeek == day);
+
+                                        if (schedule != null)
                                         {
-                                            @if (x.DayOfWeek == day && x.TimeSlot == slot)
-                                            {
-                                                <td>@x.Room - @x.GroupName - @x.CourseName</td>
-                                            }
-                                            else
-                                            {
-                                                <td></td>
-                                            }
+                                            <td class="text-center">
+                                                <strong>@schedule.Room</strong> - 
+                                                @schedule.GroupName - @schedule.CourseName
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="text-center text-muted"></td>
                                         }
                                     }
                                 </tr>

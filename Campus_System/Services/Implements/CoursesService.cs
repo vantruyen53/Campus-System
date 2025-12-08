@@ -20,10 +20,13 @@ namespace Campus_System.Services.Implements
         }
         public async Task<ServiceResult> CreateNewCourse(CourseViewModel courseViewModel)
         {
+            //Implement a database transaction that can automatically retry multiple times if a temporary error is encountered.
             var stratery = _dbContext.Database.CreateExecutionStrategy();
             return await stratery.ExecuteAsync<ServiceResult>(async () =>
             {
                 await using var transaction = await _dbContext.Database.BeginTransactionAsync();
+
+                //Check if major of course is null while create new course?
                 if(courseViewModel.MajorId == null)
                     {
                     await transaction.RollbackAsync();
@@ -33,6 +36,7 @@ namespace Campus_System.Services.Implements
                         Message = "Please select a major"
                     };
                 }
+                //Check if couse already exitst while user create new course
                 if (await _dbContext.Course.AnyAsync(c => c.Name == courseViewModel.CourseName))
                 {
                     await transaction.RollbackAsync();
@@ -42,8 +46,11 @@ namespace Campus_System.Services.Implements
                         Message = $"Course {courseViewModel.CourseName} already exists"
                     };
                 }
+                //Catch exception error
                 try
                 {
+
+                    //Create new couse
                     var course = new ApplicationCourse
                     {
                         Name = courseViewModel.CourseName,
@@ -51,10 +58,12 @@ namespace Campus_System.Services.Implements
                         MajorId = courseViewModel.MajorId,
                     };
 
+                    //Save into database
                     await _dbContext.Course.AddAsync(course);
                     await _dbContext.SaveChangesAsync();
                     await transaction.CommitAsync();
 
+                    // Return result of process 
                     return new ServiceResult
                     {
                         Success = true,

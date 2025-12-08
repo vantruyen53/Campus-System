@@ -62,7 +62,7 @@ namespace Campus_System.Controllers
                 var result = await _groupsService.CreateNewGroupAsync(createGroupsViewModel);
                 if (result.Success)
                 {
-                    TempData["MessageType"] = "error";
+                    TempData["MessageType"] = "success";
                     TempData["Message"] = result.Message;
 
                     return RedirectToAction("Groups");

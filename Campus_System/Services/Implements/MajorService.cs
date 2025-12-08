@@ -11,12 +11,10 @@ namespace Campus_System.Services.Implements
     public class MajorService : IMajorService
     {
         private readonly ApplicationDBContext _dbContext;
-
         public MajorService(ApplicationDBContext dbContext)
         {
             _dbContext = dbContext;
         }
-
         public async Task<List<MajorViewModel>> GetAllMajor(MajorViewModel majorViewModel)
         {
             var query = _dbContext.Majors.AsNoTracking();
@@ -96,6 +94,34 @@ namespace Campus_System.Services.Implements
                     MajorName = major.MajorName
                 }).ToList() ?? new List<CourseViewModel>()
             };
+        }
+        public async Task<ServiceResult>UpdateMajor(MajorViewModel majorViewModel)
+        {
+            try
+            {
+
+                var major = await _dbContext.Majors.FirstOrDefaultAsync(m => m.Id == majorViewModel.MajorId);
+                major.MajorName = majorViewModel.MajorName;
+                major.MajorDescription = majorViewModel.MajorDescription;
+                major.IsActive = majorViewModel.IsActive;
+
+                _dbContext.Update(major);
+                await _dbContext.SaveChangesAsync();
+
+                return new ServiceResult
+                {
+                    Success = true,
+                    Message = $"Update Major: {majorViewModel.MajorId} was successfully!"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ServiceResult
+                {
+                    Success = false,
+                    Message = $"Update Major Faild: {ex}"
+                };
+            }
         }
     }
 }

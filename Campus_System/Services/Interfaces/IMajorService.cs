@@ -9,5 +9,6 @@ namespace Campus_System.Services.Interfaces
         Task<List<MajorViewModel>> GetAllMajor(MajorViewModel majorViewModel);
         Task<ServiceResult> CreateNewMajor(MajorViewModel majorViewModel);
         Task<MajorViewModel> GetAllCoursesOfMajor(MajorViewModel majorViewModel, int MajorId);
+        Task<ServiceResult> UpdateMajor(MajorViewModel majorViewModel);
     }
 }

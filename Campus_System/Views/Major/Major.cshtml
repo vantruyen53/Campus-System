@@ -67,7 +67,7 @@
                             <th>Major Name</th>
                             <th>Major Description</th>
                             <th>Active</th>
-                            <th>Action</th>
+                            <th class=" text-center"><span>Action</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -94,6 +94,13 @@
                                            class="btn btn-sm btn-outline-info me-2">
                                             View Courses
                                         </a>
+                                        <button type="button" 
+                                            class="btn btn-outline-danger me-2 update-major" 
+                                            data-major-id="@m.MajorId"
+                                            data-major-name="@m.MajorName"
+                                            data-description="@m.MajorDescription"
+                                                data-is-active="@m.IsActive.ToString().ToLower()" @* true or false *@
+                                        >Update</button>
                                     </td>
                                 </tr>
                             }
@@ -110,5 +117,36 @@
                 </table>
             </div>
         </div>
+    </div>
+</div>
+<div class="modal fade" id="updateMajorModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-comment-dots"></i> Update Major - <strong id="major-id"></strong></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <h4 class="fw-bold mb-3">Major Name: </h4>
+                    <input id="major-name" class="w-100"/>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <h6 class="fw-bold mb-2">Major Description:</h6>
+                    <textarea id="description" style="min-height: 200px" class="border p-2 w-100"></textarea>
+                </div>
+                <hr >
+                <div class="mb-4">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="major-is-active" value="active">
+                        <label class="form-check-label" for="major-is-active">Is Actvie?</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="update-major-btn" class="btn btn-primary" data-bs-dismiss="modal">Update</button>
+            </div>
+        </form>
     </div>
 </div>

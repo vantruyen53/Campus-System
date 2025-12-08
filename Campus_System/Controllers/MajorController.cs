@@ -103,5 +103,40 @@ namespace Campus_System.Controllers
                 return View("Error");
             }
         }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateMajor([FromBody] MajorViewModel majorViewModel)
+        {
+            try
+            {
+                var result = await _majorService.UpdateMajor(majorViewModel);
+                if (!result.Success)
+                {
+                    TempData["MessageType"] = "error";
+                    TempData["Message"] = result.Message;
+                    return Json(new
+                    {
+                        success = result.Success,
+                        message = result.Message
+                    });
+                }
+                TempData["MessageType"] = result.Success;
+                TempData["Message"] = result.Message;
+                return Json(new
+                {
+                    success = true,
+                    message = "Update Major successffly"
+                });
+            }
+            catch(Exception ex)
+            {
+                ModelState.AddModelError("", "Có lỗi xảy ra: " + ex.Message);
+                return Json(new
+                {
+                    success = false,
+                    message = "Có lỗi xảy ra: " + ex.Message
+                });
+            }
+        }
     }
 }

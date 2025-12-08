@@ -86,8 +86,6 @@ namespace Campus_System.Services.Implements
             });
         }
 
-
-
         public async Task<GroupAddNewMemberViewModel> GetCourseAndTeacher(int GroupId)
         {
             //Get group and major infor by group id

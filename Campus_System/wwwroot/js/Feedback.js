@@ -4,31 +4,37 @@
         const studentName = $(this).data('student-name');
         const category = $(this).data('category');
         const rating = $(this).data('rating');
-        const createAt = $(this).data('create-at');    
+        const createAt = $(this).data('create-at');
         const content = $(this).data('content');
 
+        // Xóa class cũ và thêm class mới
+        const ratingBadge = $('#modal-rating');
+        ratingBadge.removeClass('bg-success bg-primary bg-warning bg-danger');
 
-        if (rating == "VeryGood") {
-            $('#modal-rating').addClass('bg-success')
-        } else if (rating == "Good") {
-            $('#modal-rating').addClass('bg-primary')
-        } else if (rating == "Normal") {
-            $('#modal-rating').addClass('bg-warning')
-        } else if (rating == "Bad") {
-            $('#modal-rating').addClass('bg-danger')
+        switch (rating) {
+            case "Very Good":
+                ratingBadge.addClass('bg-success');
+                break;
+            case "Good":
+                ratingBadge.addClass('bg-primary');
+                break;
+            case "Normal":
+                ratingBadge.addClass('bg-warning');
+                break;
+            case "Bad":
+                ratingBadge.addClass('bg-danger');
+                break;
         }
 
-        $('#modal-index').text(index)
-        $('#modal-studentName').text(studentName)
-        $('#modal-category').text(category)
-        $('#modal-rating').text(rating)
-        $('#modal-createAt').text(createAt)
-        $('#modal-content').text(content)
+        // Set data vào modal
+        $('#modal-index').text(index);
+        $('#modal-studentName').text(studentName);
+        $('#modal-category').text(category);
+        $('#modal-rating').text(rating);
+        $('#modal-createAt').text(createAt);
+        $('#modal-content').text(content);
 
-        showDetail()
+        // Hiển thị modal
+        $('#feedbackDetailModal').modal('show');
     })
 })
-function showDetail() {
-    const modal = new bootstrap.Modal(document.getElementById('feedbackDetailModal'));
-    modal.show();
-}

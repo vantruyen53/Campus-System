@@ -33,8 +33,7 @@ namespace Campus_System.Services.Implements
 
             return (majors, groups);
         }
-       
-        
+ 
         public async Task<List<StudentDetailsViewModel>> GetListStudentsAsync(UserListFilterViewModel filter)
         {
             var query = _dbContext.Students.AsNoTracking();

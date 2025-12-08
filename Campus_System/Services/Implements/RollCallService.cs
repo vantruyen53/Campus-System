@@ -10,11 +10,10 @@ namespace Campus_System.Services.Implements
     public class RollCallService : IRollCallService
     {
         public readonly ApplicationDBContext _dbContext;
-        public readonly ILogger<RollCallService> _logger;
-        public RollCallService(ApplicationDBContext dbContext, ILogger<RollCallService> logger) 
+        //public readonly ILogger<RollCallService> _logger;
+        public RollCallService(ApplicationDBContext dbContext) 
         { 
             _dbContext = dbContext;
-            _logger = logger;
         }
         public async Task<RollCallViewModel> GetGroupAssigned(int teacherId)
         {
@@ -111,7 +110,7 @@ namespace Campus_System.Services.Implements
 
                 try
                 {
-                    _logger.LogInformation($"===== Bắt đầu lưu điểm danh cho {attendanceData.Count} học sinh");
+                    //_logger.LogInformation($"===== Bắt đầu lưu điểm danh cho {attendanceData.Count} học sinh");
 
                     var attendanceRecords = new List<ApplicationAttendance>();
 
@@ -127,29 +126,29 @@ namespace Campus_System.Services.Implements
                         };
 
                         attendanceRecords.Add(record);
-                        _logger.LogInformation($"Thêm record: StudentId={s.StudentId}, Status={s.StudentStatus}");
+                        //_logger.LogInformation($"Thêm record: StudentId={s.StudentId}, Status={s.StudentStatus}");
                     }
 
-                    _logger.LogInformation("===== Bắt đầu AddRangeAsync");
+                    //_logger.LogInformation("===== Bắt đầu AddRangeAsync");
                     await _dbContext.Attendances.AddRangeAsync(attendanceRecords);
 
-                    _logger.LogInformation("===== Bắt đầu SaveChangesAsync");
+                    //_logger.LogInformation("===== Bắt đầu SaveChangesAsync");
                     var savedCount = await _dbContext.SaveChangesAsync();
-                    _logger.LogInformation($"===== Đã SaveChanges: {savedCount} records");
+                    //_logger.LogInformation($"===== Đã SaveChanges: {savedCount} records");
 
-                    _logger.LogInformation("===== Bắt đầu CommitAsync");
+                    //_logger.LogInformation("===== Bắt đầu CommitAsync");
                     await trasaction.CommitAsync();
-                    _logger.LogInformation("===== CommitAsync THÀNH CÔNG!");
+                    //_logger.LogInformation("===== CommitAsync THÀNH CÔNG!");
 
                     return new ServiceResult
                     {
                         Success = true,
-                        Message = $"Điểm danh thành công {savedCount} học sinh"
+                        Message = $"Roll call successfully {savedCount} students"
                     };
                 }
                 catch(Exception ex)
                 {
-                    _logger.LogError(ex, "===== LỖI khi lưu điểm danh");
+                    //_logger.LogError(ex, "===== LỖI khi lưu điểm danh");
                     await trasaction.RollbackAsync();
                     return new ServiceResult
                     {

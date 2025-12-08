@@ -69,6 +69,7 @@
                             <th>Course Name</th>
                             <th>Course Description</th>
                             <th>Major</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -80,6 +81,16 @@
                                     <td>@c.CourseName</td>
                                     <td>@(c.CourseDescription ?? "N/A")</td>
                                     <td>@c.MajorName</td>
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline-danger me-2 update-course-btn"
+                                                data-course-id="@c.CourseId"
+                                                data-course-name="@c.CourseName"
+                                                data-description="@c.CourseDescription"
+                                                data-major="@c.MajorName">
+                                            Update
+                                        </button>
+                                    </td>
                                 </tr>
                             }
                         }
@@ -97,3 +108,36 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="updateCourseModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-comment-dots"></i> Update Course</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <h4 class="fw-bold mb-3">Course Name: </h4>
+                    <input id="course-name" class="w-100" />
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <h6 class="fw-bold mb-2">Course Description:</h6>
+                    <textarea id="description" style="min-height: 200px" class="border p-2 w-100"></textarea>
+                </div>
+                <hr>
+                <div class="mb-4">
+                    <label asp-for=MajorId" class="form-label">Major</label>
+                    <select id="Major" asp-for="MajorId" asp-items="@(new SelectList(Model.Majors, "Id", "MajorName"))" name="MajorId" class="form-select">
+                        <option value="">-- Select Course --</option>
+                    </select>
+                    <span asp-validation-for="MajorId" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="update-major-btn" class="btn btn-primary" data-bs-dismiss="modal">Update</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="~/js/Course.js" asp-append-version="true"></script>
